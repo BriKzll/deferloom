@@ -117,3 +117,10 @@ class Store:
             result=row["result"],
             error=row["error"],
         )
+
+
+    def count_state(self, state: str) -> int:
+        row = self._conn.execute(
+            "SELECT COUNT(*) FROM tasks WHERE state=?", (state,)
+        ).fetchone()
+        return row[0]
