@@ -11,6 +11,8 @@ from .store import get_store
 
 POLL_INTERVAL = 0.25
 
+from .retries import Backoff, retrying
+
 
 class Scheduler:
     """Runs deferred tasks, either in-process or against a shared SQLite store.
@@ -76,5 +78,3 @@ def wait_for_task(task_id: int, timeout: Optional[float] = None):
         if deadline and time.monotonic() > deadline:
             raise TimeoutError(f"task {task_id} still {task.state} after {timeout}s")
         time.sleep(0.05)
-
-# task locking happens at claim time; see store.claim_next
