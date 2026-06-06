@@ -12,6 +12,7 @@ from .store import get_store
 POLL_INTERVAL = 0.25
 
 from .retries import Backoff, retrying
+from .cron import Cron
 
 
 class Scheduler:
