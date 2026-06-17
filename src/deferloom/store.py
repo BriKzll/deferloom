@@ -124,3 +124,12 @@ class Store:
             "SELECT COUNT(*) FROM tasks WHERE state=?", (state,)
         ).fetchone()
         return row[0]
+
+    def prune(self, cutoff: float) -> int:
+        with self._write_lock:
+            cur = self._conn.execute(
+                "DELETE FROM tasks WHERE state IN ('done','dead') AND updated_at<?",
+                (cutoff,),
+            )
+            self._conn.commit()
+            return cur.rowcount
