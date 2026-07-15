@@ -25,6 +25,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
 [project.urls]
 Homepage = "https://github.com/DreyFTWGlitch/deferloom"
 Issues = "https://github.com/DreyFTWGlitch/deferloom/issues"
