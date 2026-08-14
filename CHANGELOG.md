@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.9.0] - 2026-08-14
+
+- Docs site and examples.
+- Retry backoff with jitter.
+- Per-task queues.
+
 ## [0.5.0] - 2026-06-20
 
 - CLI worker (`deferloom run`).
