@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0] - 2026-09-06
+
+- Stable task semantics: `pending -> running -> done|failed|dead`.
+- `Task.result_value()` blocking API.
+- Cron scheduling via `@schedule`.
+- CLI: `run`, `status`, `prune`.
+- asyncio support for task functions.
+
 ## [0.9.0] - 2026-08-14
 
 - Docs site and examples.
