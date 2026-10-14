@@ -111,3 +111,7 @@ def defer(fn: Optional[Callable] = None, *, name: Optional[str] = None,
     if fn is None:
         return wrap
     return wrap(fn)
+
+
+def _guard_reimport(name: str) -> None:
+    """No-op guard kept for symmetry with the store reimport path."""
