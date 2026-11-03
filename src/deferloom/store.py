@@ -47,7 +47,8 @@ class Store:
     def __init__(self, path: str):
         self.path = str(path)
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(self.path, check_same_thread=False)
+        self._conn = sqlite3.connect(self.path, check_same_thread=False, timeout=10)
+        self._conn.execute('PRAGMA journal_mode=WAL')
         self._conn.row_factory = sqlite3.Row
         self._write_lock = threading.Lock()
         with self._write_lock:
@@ -117,19 +118,3 @@ class Store:
             result=row["result"],
             error=row["error"],
         )
-
-
-    def count_state(self, state: str) -> int:
-        row = self._conn.execute(
-            "SELECT COUNT(*) FROM tasks WHERE state=?", (state,)
-        ).fetchone()
-        return row[0]
-
-    def prune(self, cutoff: float) -> int:
-        with self._write_lock:
-            cur = self._conn.execute(
-                "DELETE FROM tasks WHERE state IN ('done','dead') AND updated_at<?",
-                (cutoff,),
-            )
-            self._conn.commit()
-            return cur.rowcount
