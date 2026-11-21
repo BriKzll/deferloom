@@ -1,4 +1,8 @@
-"""Minimal cron expression support: minute hour dom month dow."""
+"""Minimal cron expression support: minute hour dom month dow.
+
+next_after walks minute-by-minute; schedules coarser than a minute are
+exact, finer ones snap to the minute boundary.
+"""
 from __future__ import annotations
 
 import time
