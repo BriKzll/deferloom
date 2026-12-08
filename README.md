@@ -73,3 +73,5 @@ pytest
 ## License
 
 MIT
+
+[![CI](https://github.com/DreyFTWGlitch/deferloom/actions/workflows/ci.yml/badge.svg)](https://github.com/DreyFTWGlitch/deferloom/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/deferloom)](https://pypi.org/project/deferloom/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
