@@ -86,7 +86,8 @@ class Store:
                 (now, row["id"]),
             )
             self._conn.commit()
-            return self._row_to_task(row)
+            return self._row_to_task(self._conn.execute(
+                "SELECT * FROM tasks WHERE id=?", (row["id"],)).fetchone())
 
     def mark_done(self, task_id: int, result) -> None:
         payload = json.dumps(result) if result is not None else None
@@ -118,3 +119,18 @@ class Store:
             result=row["result"],
             error=row["error"],
         )
+
+    def count_state(self, state: str) -> int:
+        row = self._conn.execute(
+            "SELECT COUNT(*) FROM tasks WHERE state=?", (state,)
+        ).fetchone()
+        return row[0]
+
+    def prune(self, cutoff: float) -> int:
+        with self._write_lock:
+            cur = self._conn.execute(
+                "DELETE FROM tasks WHERE state IN ('done','dead') AND updated_at<?",
+                (cutoff,),
+            )
+            self._conn.commit()
+            return cur.rowcount
